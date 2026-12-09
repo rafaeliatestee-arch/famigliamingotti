@@ -16,9 +16,47 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./intro.css">
+  <script>
+    // Evita piscar a página antes da abertura; não exibe para pedidos via QR.
+    (() => {
+      try {
+        const params = new URLSearchParams(location.search);
+        if (params.has('mesa') || params.has('token') || (location.hash && location.hash !== '#inicio') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const force = params.get('intro') === '1';
+        const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Belem', day: '2-digit', month: '2-digit', year: 'numeric'
+        }).formatToParts(new Date()).map(part => [part.type, part.value]));
+        const day = `${parts.year}-${parts.month}-${parts.day}`;
+        if (!force && localStorage.getItem('fm:intro:day') === day) return;
+        document.documentElement.classList.add('fm-intro-pending');
+        window.__fmIntroDay = day;
+        window.__fmIntroForced = force;
+        // Se um script falhar, a tela nunca prende o visitante.
+        setTimeout(() => document.documentElement.classList.remove('fm-intro-pending', 'fm-intro-exiting'), 6500);
+      } catch (_) { /* Se storage estiver bloqueado, apenas pula a abertura. */ }
+    })();
+  </script>
+
   <title>Famiglia Mingotti — Ristorante Italiano · Marabá</title>
 </head>
 <body>
+  <div class="fm-intro" id="fm-intro" role="dialog" aria-modal="true" aria-label="Boas-vindas à Famiglia Mingotti">
+    <div class="fm-intro__door fm-intro__door--left" aria-hidden="true"></div>
+    <div class="fm-intro__door fm-intro__door--right" aria-hidden="true"></div>
+    <div class="fm-intro__texture" aria-hidden="true"></div>
+    <div class="fm-intro__frame" aria-hidden="true"></div>
+    <div class="fm-intro__content">
+      <p class="fm-intro__eyebrow">Ristorante Italiano · Marabá</p>
+      <div class="fm-intro__crest" aria-hidden="true"><span class="fm-intro__crest-letter">M.</span></div>
+      <div class="fm-intro__brand"><span class="fm-intro__brand-small">Famiglia</span><span class="fm-intro__brand-name">Mingotti</span></div>
+      <div class="fm-intro__ornament" aria-hidden="true">✦</div>
+      <p class="fm-intro__tagline">O prazer de estar à mesa começa aqui.</p>
+    </div>
+    <p class="fm-intro__base" aria-hidden="true">Tradizione <span></span> Passione <span></span> Famiglia</p>
+    <button class="fm-intro__skip" id="fm-intro-skip" type="button">Pular abertura</button>
+    <div class="fm-intro__progress" aria-hidden="true"></div>
+  </div>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <a href="#conteudo" class="skip-link">Pular para conteúdo</a>
   <header class="site-header" id="site-header">
@@ -112,6 +150,7 @@
   <div class="welcome-modal" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-hidden="true"><div class="welcome-mark">M<span>.</span></div><span class="mini-kicker">FAMIGLIA MINGOTTI · MESA <span id="welcome-table-number">07</span></span><h2 id="welcome-title">Benvenuto! <em>♥</em></h2><p>Antes de explorar o cardápio, como podemos chamar você? Assim cada pedido fica identificado na mesa.</p><form id="welcome-form"><label class="visually-hidden" for="guest-name">Seu primeiro nome</label><input id="guest-name" type="text" maxlength="24" autocomplete="given-name" placeholder="Seu primeiro nome" required pattern=".*\S.*"><button class="button button-red full-width" type="submit">COMEÇAR MINHA EXPERIÊNCIA <span class="button-icon">→</span></button></form><small>Sem cadastro, senha ou criação de conta. Identificação apenas desta demonstração.</small><a class="leave-demo" href="./">VISITAR SEM IDENTIFICAR MESA</a></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="concept-tag">CONCEITO VISUAL · DEMONSTRAÇÃO</div>
+  <script defer src="./src/intro.js"></script>
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>
