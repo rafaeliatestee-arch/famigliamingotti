@@ -1,5 +1,5 @@
 import {loadCatalog,identifyDiningContext,getGuest,saveGuest,simulateOrder} from './api.js';
-import {backend} from './backend.js';
+import {backend} from './backend.js?v=6';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
