@@ -1,5 +1,5 @@
-const CACHE_NAME='fm-operations-v6';
-const CORE=['./','./index.html','./styles.css?v=6','./intro.css','./src/intro.js','./admin.html','./admin.css?v=6','./src/backend.js?v=6','./src/config.js','./src/admin.js?v=6','./src/main.js?v=6','./src/api.js','./data-menu.json','./manifest.webmanifest','./assets/icon.svg'];
+const CACHE_NAME='fm-operations-v7';
+const CORE=['./','./index.html','./styles.css?v=7','./intro.css','./src/intro.js','./admin.html','./admin.css?v=6','./src/backend.js?v=6','./src/config.js','./src/admin.js?v=6','./src/main.js?v=6','./src/api.js','./data-menu.json','./manifest.webmanifest','./assets/icon.svg'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)));
   self.skipWaiting();
