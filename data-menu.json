@@ -4,26 +4,192 @@
   "allPricesIllustrative": true,
   "lastUpdated": "2026-12-09",
   "categories": [
-    { "id": "todos", "label": "Todos" },
-    { "id": "destaques", "label": "Da casa" },
-    { "id": "entradas", "label": "Entradas" },
-    { "id": "massas", "label": "Massas" },
-    { "id": "principais", "label": "Principais" },
-    { "id": "sobremesas", "label": "Dolci" },
-    { "id": "bebidas", "label": "Bebidas" }
+    {
+      "id": "todos",
+      "label": "Todos"
+    },
+    {
+      "id": "destaques",
+      "label": "Da casa"
+    },
+    {
+      "id": "entradas",
+      "label": "Entradas"
+    },
+    {
+      "id": "massas",
+      "label": "Massas"
+    },
+    {
+      "id": "principais",
+      "label": "Principais"
+    },
+    {
+      "id": "sobremesas",
+      "label": "Dolci"
+    },
+    {
+      "id": "bebidas",
+      "label": "Bebidas"
+    }
   ],
   "products": [
-    { "id": "spaghetti-bolonesa", "name": "Spaghetti à Bolonesa", "description": "Spaghetti no ragù de carne, finalizado com parmesão ralado, cubos crocantes e cebolinha.", "category": "massas", "priceCents": 7400, "image": "assets/bolognese.jpg", "featured": true, "source": "site-na-gravacao", "tags": ["Clássico", "Massa"] },
-    { "id": "risoto-file", "name": "Risoto de Filé", "description": "Cremoso e marcante, coroado com tiras douradas crocantes.", "category": "principais", "priceCents": 8900, "image": "assets/risotto.jpg", "featured": true, "source": "site-na-gravacao", "tags": ["Da casa"] },
-    { "id": "salmone-limone", "name": "Salmone al Limone Siciliano", "description": "Salmão selado sobre massa fresca ao molho de limão siciliano.", "category": "principais", "priceCents": 9600, "image": "assets/salmone.jpg", "featured": true, "source": "site-na-gravacao", "tags": ["Especial"] },
-    { "id": "dourada-mingotti", "name": "Dourada Ala Delizia de Mingotti", "description": "Filé de peixe empanado, coberto com molho cremoso gratinado.", "category": "principais", "priceCents": 8600, "image": "assets/dourada.jpg", "featured": true, "source": "site-na-gravacao", "tags": ["Da casa"] },
-    { "id": "bruschetta", "name": "Bruschetta al Pomodoro", "description": "Pão italiano tostado, tomate fresco, azeite extravirgem e manjericão.", "category": "entradas", "priceCents": 3400, "image": "assets/bolognese.jpg", "featured": false, "source": "exemplo", "tags": ["Para começar"] },
-    { "id": "burrata", "name": "Burrata & Pomodorini", "description": "Burrata cremosa, tomates confitados e ervas frescas.", "category": "entradas", "priceCents": 5400, "image": "assets/risotto.jpg", "featured": false, "source": "exemplo", "tags": ["Para compartilhar"] },
-    { "id": "ravioli", "name": "Ravioli di Ricotta", "description": "Massa fresca recheada de ricota e espinafre com manteiga de sálvia.", "category": "massas", "priceCents": 7600, "image": "assets/risotto.jpg", "featured": false, "source": "exemplo", "tags": ["Massa fresca"] },
-    { "id": "fettuccine", "name": "Fettuccine al Funghi", "description": "Fettuccine envolto em molho de cogumelos e parmesão.", "category": "massas", "priceCents": 7800, "image": "assets/bolognese.jpg", "featured": false, "source": "exemplo", "tags": ["Vegetariano"] },
-    { "id": "tiramisu", "name": "Tiramisù Classico", "description": "Camadas de creme de mascarpone, café e cacau.", "category": "sobremesas", "priceCents": 3400, "image": "assets/dourada.jpg", "featured": false, "source": "exemplo", "tags": ["Dolce"] },
-    { "id": "panna-cotta", "name": "Panna Cotta", "description": "Creme delicado com calda de frutas vermelhas.", "category": "sobremesas", "priceCents": 3200, "image": "assets/risotto.jpg", "featured": false, "source": "exemplo", "tags": ["Dolce"] },
-    { "id": "taca-vinho", "name": "Taça de Vinho da Casa", "description": "Seleção de vinho para acompanhar seu momento à mesa.", "category": "bebidas", "priceCents": 3800, "image": "assets/wine-cellar.jpg", "featured": false, "source": "exemplo", "tags": ["Vinhos"] },
-    { "id": "agua", "name": "Água Mineral", "description": "Com ou sem gás, servida gelada.", "category": "bebidas", "priceCents": 900, "image": "assets/wine-cellar.jpg", "featured": false, "source": "exemplo", "tags": ["Bebidas"] }
+    {
+      "id": "spaghetti-bolonesa",
+      "name": "Spaghetti à Bolonesa",
+      "description": "Spaghetti no ragù de carne, finalizado com parmesão ralado, cubos crocantes e cebolinha.",
+      "category": "massas",
+      "priceCents": 7400,
+      "image": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800&q=84&fit=crop",
+      "featured": true,
+      "source": "site-na-gravacao",
+      "tags": [
+        "Clássico",
+        "Massa"
+      ]
+    },
+    {
+      "id": "risoto-file",
+      "name": "Risoto de Filé",
+      "description": "Cremoso e marcante, coroado com tiras douradas crocantes.",
+      "category": "principais",
+      "priceCents": 8900,
+      "image": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800&q=84&fit=crop",
+      "featured": true,
+      "source": "site-na-gravacao",
+      "tags": [
+        "Da casa"
+      ]
+    },
+    {
+      "id": "salmone-limone",
+      "name": "Salmone al Limone Siciliano",
+      "description": "Salmão selado sobre massa fresca ao molho de limão siciliano.",
+      "category": "principais",
+      "priceCents": 9600,
+      "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800&q=84&fit=crop",
+      "featured": true,
+      "source": "site-na-gravacao",
+      "tags": [
+        "Especial"
+      ]
+    },
+    {
+      "id": "dourada-mingotti",
+      "name": "Dourada Ala Delizia de Mingotti",
+      "description": "Filé de peixe empanado, coberto com molho cremoso gratinado.",
+      "category": "principais",
+      "priceCents": 8600,
+      "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&q=84&fit=crop",
+      "featured": true,
+      "source": "site-na-gravacao",
+      "tags": [
+        "Da casa"
+      ]
+    },
+    {
+      "id": "bruschetta",
+      "name": "Bruschetta al Pomodoro",
+      "description": "Pão italiano tostado, tomate fresco, azeite extravirgem e manjericão.",
+      "category": "entradas",
+      "priceCents": 3400,
+      "image": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=800&q=84&fit=crop",
+      "featured": false,
+      "source": "exemplo",
+      "tags": [
+        "Para começar"
+      ]
+    },
+    {
+      "id": "burrata",
+      "name": "Burrata & Pomodorini",
+      "description": "Burrata cremosa, tomates confitados e ervas frescas.",
+      "category": "entradas",
+      "priceCents": 5400,
+      "image": "https://images.unsplash.com/photo-1608897013039-887f21d8c804?w=800&q=84&fit=crop",
+      "featured": false,
+      "source": "exemplo",
+      "tags": [
+        "Para compartilhar"
+      ]
+    },
+    {
+      "id": "ravioli",
+      "name": "Ravioli di Ricotta",
+      "description": "Massa fresca recheada de ricota e espinafre com manteiga de sálvia.",
+      "category": "massas",
+      "priceCents": 7600,
+      "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800&q=84&fit=crop",
+      "featured": false,
+      "source": "exemplo",
+      "tags": [
+        "Massa fresca"
+      ]
+    },
+    {
+      "id": "fettuccine",
+      "name": "Fettuccine al Funghi",
+      "description": "Fettuccine envolto em molho de cogumelos e parmesão.",
+      "category": "massas",
+      "priceCents": 7800,
+      "image": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800&q=84&fit=crop",
+      "featured": false,
+      "source": "exemplo",
+      "tags": [
+        "Vegetariano"
+      ]
+    },
+    {
+      "id": "tiramisu",
+      "name": "Tiramisù Classico",
+      "description": "Camadas de creme de mascarpone, café e cacau.",
+      "category": "sobremesas",
+      "priceCents": 3400,
+      "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800&q=84&fit=crop",
+      "featured": false,
+      "source": "exemplo",
+      "tags": [
+        "Dolce"
+      ]
+    },
+    {
+      "id": "panna-cotta",
+      "name": "Panna Cotta",
+      "description": "Creme delicado com calda de frutas vermelhas.",
+      "category": "sobremesas",
+      "priceCents": 3200,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&q=84&fit=crop",
+      "featured": false,
+      "source": "exemplo",
+      "tags": [
+        "Dolce"
+      ]
+    },
+    {
+      "id": "taca-vinho",
+      "name": "Taça de Vinho da Casa",
+      "description": "Seleção de vinho para acompanhar seu momento à mesa.",
+      "category": "bebidas",
+      "priceCents": 3800,
+      "image": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800&q=84&fit=crop",
+      "featured": false,
+      "source": "exemplo",
+      "tags": [
+        "Vinhos"
+      ]
+    },
+    {
+      "id": "agua",
+      "name": "Água Mineral",
+      "description": "Com ou sem gás, servida gelada.",
+      "category": "bebidas",
+      "priceCents": 900,
+      "image": "https://images.unsplash.com/photo-1532635241-17e820acc59f?w=800&q=84&fit=crop",
+      "featured": false,
+      "source": "exemplo",
+      "tags": [
+        "Bebidas"
+      ]
+    }
   ]
 }
