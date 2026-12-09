@@ -1,43 +1,75 @@
-# Famiglia Mingotti — Experiência digital (conceito)
+# Famiglia Mingotti — Site + Dashboard operacional (conceito independente)
 
-**Projeto independente, não oficial.** Uma proposta de site editorial responsivo e PWA para um ristorante italiano em Marabá, com cardápio interativo e uma experiência demonstrativa por mesa.
+> Projeto demonstrativo e **não oficial**. O visual, a marca e o cardápio precisam de aprovação do estabelecimento antes do uso comercial. **Os 12 preços e alguns pratos são ilustrativos.** Não processe pedidos reais de clientes do restaurante sem autorização.
 
-## Executar
+## Links
 
-Não exige build nem dependências. Sirva a raiz via HTTP, por exemplo:
+- Site público: https://famigliamingotti.onrender.com
+- Login de funcionários: https://famigliamingotti.onrender.com/admin.html
+- GitHub: https://github.com/rafaeliatestee-arch/famigliamingotti
+- Supabase (projeto): https://supabase.com/dashboard/project/rdexwwhjzvldjxzssprf
+- Render: https://dashboard.render.com/static/srv-dccrli3rjlhs73a249eg
 
-```bash
-python -m http.server 8080
+## Banco de dados e integrações
+
+O projeto está integrado ao Supabase `rdexwwhjzvldjxzssprf`. Foi criado com migrations: staff_profiles, dining_tables, dining_sessions, dining_guests, menu_categories, menu_items, orders, order_lines, payments, reservations e restaurant_settings. Todas as tabelas públicas usam RLS.
+
+A interface usa apenas a chave **publishable** (chave pública e de baixo privilégio). A autorização interna é feita por Supabase Auth + linha em `staff_profiles`; as ações sensíveis verificam permissões no servidor.
+
+## IMPORTANTE: ativar o primeiro administrador
+
+Ainda **não existe usuário em Supabase Auth**. Portanto, o login está instalado, mas ninguém consegue entrar até completar o procedimento abaixo.
+
+1. Abra [Supabase Auth → Users](https://supabase.com/dashboard/project/rdexwwhjzvldjxzssprf/auth/users).
+2. Crie o usuário administrador com um e-mail seu e uma senha forte, pelo botão **Add user** (e marque confirmação de e-mail se a interface oferecer essa opção).
+3. Abra [SQL Editor](https://supabase.com/dashboard/project/rdexwwhjzvldjxzssprf/sql/new). Execute o SQL abaixo, **substituindo o e-mail** pelo da conta criada:
+
+```sql
+insert into public.staff_profiles (user_id,full_name,role,active)
+select id,'Administrador','admin',true
+from auth.users where lower(email)=lower('COLOQUE_SEU_EMAIL_AQUI')
+on conflict (user_id) do update
+set role='admin',active=true;
 ```
 
-Acesse http://localhost:8080. Para testar o QR Code: http://localhost:8080/?mesa=07&token=demo-m07.
+4. Acesse `/admin.html` e entre com esse e-mail e senha.
 
-## Nesta primeira versão
+Para cadastrar funcionários adicionais, adicione usuários no Supabase Auth e registre uma linha em `staff_profiles` com função `manager`, `waiter`, `kitchen` ou `reception`. Não crie senhas em código ou nas tabelas públicas.
 
-- Página inicial com identidade editorial, transições e navegação mobile.
-- Catálogo pesquisável, filtros, fotos e preços **fictícios**.
-- Seleção de itens, observações e carrinho no navegador.
-- Onboarding por primeiro nome e mesa identificada em modo **demonstração**.
-- Cálculo ilustrativo de taxa de serviço de 10%.
-- Formulário que prepara dados de reserva para contato via canal oficial.
-- PWA e cache de recursos locais, com imagens externas dependentes de conexão.
+## Como operar as mesas
 
-**Não há pedidos reais, pagamentos, confirmação de reservas, cozinha conectada ou backend de mesas nesta fase.** Não use o protótipo para operar o restaurante.
+1. O funcionário entra na dashboard e abre a seção **Mesas**.
+2. Seleciona a mesa desejada e clica em **Abrir atendimento**.
+3. O sistema abre uma sessão e gera um **PIN de seis dígitos**, trocado em cada novo atendimento.
+4. O cliente escaneia o QR permanente da mesa, digita seu primeiro nome e o PIN.
+5. O cliente seleciona itens, confere o carrinho e envia. Os valores são calculados no banco usando o preço vigente e a taxa configurada.
+6. O pedido aparece em **Pedidos** e pode ser aceito, preparado, marcado como pronto e entregue. Alertas sonoros dependem das permissões do dispositivo e de interação com a página; o painel tem atualização de segurança periódica.
+7. A dashboard agrupa consumo por pessoa, mostra total da mesa e permite **registrar** pagamentos efetuados fora do sistema (Pix, dinheiro ou maquininha).
+8. Quando os clientes saem e a conta está resolvida, o funcionário clica em **Encerrar atendimento**. A mesa entra em **Limpeza**. Ao finalizar, é liberada para novos clientes. Exceções financeiras exigem gerente.
 
-## Arquitetura
+**O link QR de uma mesa não é uma credencial suficiente para pedir:** além dele, a pessoa precisa do PIN temporário do atendimento. Sessões antigas não aceitam novos pedidos.
 
-`data-menu.json`: catálogo versionado (preços em centavos).
+## Reservas
 
-`src/api.js`: interface de dados para substituição posterior.
+O formulário do site registra solicitações na dashboard do **protótipo**, sem confirmar reservas oficiais. A equipe confirma ou altera o status no painel. Há um limite básico de solicitações repetidas por telefone; antes de uma operação pública real, integre controles antiabuso adicionais, LGPD e contato oficial.
 
-`src/main.js`: navegação, busca, carrinho, identificação demonstrativa e reserva.
+## Tecnologia e arquivos
 
-`styles.css`: design responsivo e animações.
+- `index.html`, `styles.css`, `src/main.js`: site público, cardápio, pedido e QR.
+- `admin.html`, `admin.css`, `src/admin.js`: login e dashboard responsiva.
+- `src/backend.js`, `src/config.js`: comunicação com Supabase Auth, PostgREST e Realtime.
+- `sw.js`, `manifest.webmanifest`: estrutura PWA.
+- `data-menu.json`: fallback ilustrativo se o catálogo remoto não carregar.
 
-`sw.js` e `manifest.webmanifest`: estrutura para instalação PWA.
+## Limites desta versão
 
-## Próxima etapa
+- Primeiro administrador precisa ser criado manualmente (não há credenciais compartilhadas).
+- **Não há cobrança online, emissão fiscal ou conciliação com PDV**; registrar pagamento significa que um funcionário confirmou o recebimento por outro meio.
+- O rateio por pessoa é baseado no próprio consumo e na taxa de serviço aplicada aos pedidos; divisão personalizada/equivalente e estornos requerem uma próxima implementação segura.
+- As imagens têm fontes externas e o fallback PWA não mantém fotos offline.
+- QR Codes são gerados por um serviço público de imagem; para produção, vale substituí-lo por geração local.
+- Antes de usar com clientes reais: testes de ponta a ponta com contas autorizadas, auditoria das funções SECURITY DEFINER, proteção antiabuso, LGPD e configuração do domínio e cardápio oficiais.
 
-Painel administrativo com autenticação e permissões, catálogo gerenciável, reservas, sessões individuais por mesa, tokens QR validados no servidor, pedidos em tempo real para cozinha e atendimento, fechamento manual, rateio e conciliação de pagamentos.
+## Deploy
 
-Os pratos e valores exibidos são **ilustrativos**; substitua dados e fotos por itens oficiais autorizados. O endereço informado é Av. Itacaiúnas, 1277, Novo Horizonte, Marabá (PA); valide horário e contatos com o estabelecimento antes da publicação comercial.
+A branch `main` está conectada ao [Static Site no Render](https://dashboard.render.com/static/srv-dccrli3rjlhs73a249eg). A publicação pode ser acionada pelo Render em caso de webhook indisponível. Os arquivos são estáticos; não há build ou chave secreta no navegador.
