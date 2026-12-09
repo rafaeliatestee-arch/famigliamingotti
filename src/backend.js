@@ -6,8 +6,8 @@ try { session=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null'); } catch {
 
 async function request(path, {method='GET',body,staff=false,headers={}, retry=true}={}) {
   if(staff && session?.expires_at && Date.now()>session.expires_at-60_000) await refresh();
-  const auth=staff && session?.access_token ? session.access_token : SUPABASE_KEY;
-  const response=await fetch(SUPABASE_URL+path,{method,headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${auth}`,'Content-Type':'application/json',...headers},body:body===undefined?undefined:JSON.stringify(body)});
+  const authorization=staff && session?.access_token ? {'Authorization':`Bearer ${session.access_token}`} : {};
+  const response=await fetch(SUPABASE_URL+path,{method,headers:{'apikey':SUPABASE_KEY,...authorization,'Content-Type':'application/json',...headers},body:body===undefined?undefined:JSON.stringify(body)});
   if(response.status===401 && staff && retry && session?.refresh_token) { await refresh(); return request(path,{method,body,staff,headers,retry:false}); }
   const raw=await response.text();let value;try{value=raw?JSON.parse(raw):null}catch{value=raw}
   if(!response.ok)throw new Error(value?.message||value?.msg||value?.error_description||value?.error||`Falha na comunicação (${response.status})`);
