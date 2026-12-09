@@ -15,10 +15,12 @@ export async function loadCatalog() {
 export function identifyDiningContext(params) {
   const mesa = params.get('mesa') || '';
   const token = params.get('token') || '';
-  const validDemo = /^\d{1,2}$/.test(mesa) && token === `demo-m${mesa.padStart(2,'0')}`;
-  return validDemo
-    ? { mode:'demo-table', table:mesa.padStart(2,'0'), token, sessionId:`session-demo-${mesa}`, editable:true }
-    : { mode:'browse', table:null, token:null, sessionId:null, editable:false };
+  const cleanTable = /^\d{1,3}$/.test(mesa)?mesa.padStart(2,'0'):null;
+  if(cleanTable && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(token))
+    return {mode:'live-table', table:cleanTable, token,sessionId:`qr:${token}`,editable:true};
+  const demo=cleanTable && token===`demo-m${cleanTable}`;
+  return demo?{mode:'demo-table',table:cleanTable,token,sessionId:`session-demo-${mesa}`,editable:true}
+    : {mode:'browse',table:null,token:null,sessionId:null,editable:false};
 }
 
 export function getGuest(context) {
