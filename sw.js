@@ -1,4 +1,4 @@
-const CACHE_NAME='fm-operations-v4';
+const CACHE_NAME='fm-operations-v5';
 const CORE=['./','./index.html','./styles.css','./intro.css','./src/intro.js','./admin.html','./admin.css','./src/backend.js','./src/config.js','./src/admin.js','./src/main.js','./src/api.js','./data-menu.json','./manifest.webmanifest','./assets/icon.svg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)));self.skipWaiting()});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))));self.clients.claim()});

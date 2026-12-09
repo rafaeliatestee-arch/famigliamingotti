@@ -54,8 +54,7 @@ function initDining(){
     $('#table-chip').hidden=false;$('#table-chip-text').textContent=`MESA ${table}${state.guest?' · '+state.guest.name:''}`;
     $('#welcome-table-number').textContent=table;
     if(state.context.mode==='live-table'){
-      $('#welcome-description').textContent='Informe seu primeiro nome e o código de 6 dígitos fornecido pelo garçom. Seus pedidos ficarão vinculados a esta mesa.';
-      $('#guest-pin-wrap').hidden=false;
+      $('#welcome-description').textContent='O QR Code já identificou sua mesa. Como podemos chamar você? Basta seu primeiro nome para começar a pedir.';
       $('#welcome-form').querySelector('button[type="submit"]').firstChild.textContent='ENTRAR NO CARDÁPIO ';
       $('#demo-mode-link').textContent='Conheça o painel para funcionários ↗';
       $('#demo-mode-link').href='./admin.html';
@@ -66,16 +65,17 @@ function initDining(){
   $('#welcome-form').addEventListener('submit',async e=>{
     e.preventDefault();const name=$('#guest-name').value.trim().split(/\s+/)[0];if(!name){notify('Digite seu primeiro nome.');return}
     const button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;
+    const originalText=button.firstChild.textContent;button.firstChild.textContent='PREPARANDO SUA MESA ';
+    $('#welcome-error').hidden=true;
     try{
       if(state.context.mode==='live-table'){
-        const pin=$('#guest-pin').value.trim();if(!/^\d{6}$/.test(pin))throw new Error('Informe o PIN de 6 dígitos.');
-        state.guest=await backend.joinTable(state.context.token,pin,name);
+        state.guest=await backend.joinTable(state.context.token,name);
         sessionStorage.setItem(`fm-guest:${state.context.sessionId}`,JSON.stringify(state.guest));
         $('#bill-button').hidden=false;
       }else{state.guest=saveGuest(state.context,name)}
       $('#table-chip-text').textContent=`MESA ${table} · ${state.guest.name}`;
       renderCart();closeLayer();notify(`Benvenuto, ${name}! Sua experiência está pronta.`)
-    }catch(err){notify(err.message)}finally{button.disabled=false}
+    }catch(err){$('#welcome-error').textContent=err.message;$('#welcome-error').hidden=false;notify(err.message)}finally{button.firstChild.textContent=originalText;button.disabled=false}
   });
   $('#change-guest').addEventListener('click',()=>notify(`${state.guest?.name||'Visitante'} · Mesa ${table}. A identificação fica neste navegador durante esta visita.`));
   $('#bill-button').addEventListener('click',showBill);

@@ -2,8 +2,8 @@
 
 1. Autenticação dos funcionários com papéis administrador, atendimento, cozinha e recepção.
 2. Entidades: mesas físicas, atendimentos (sessões), convidados, itens de menu, pedidos, linhas de pedidos, reservas, contas, rateios, pagamentos e solicitações de serviço.
-3. Token QR opaco por mesa e validação no servidor. Um link antigo não pode abrir pedidos na sessão de novos clientes.
-4. Identificação opcional por primeiro nome, sem login público. Sessões de atendimento têm abertura e encerramento autorizados.
+3. QR opaco permanente por mesa, entrada sem PIN e início automático quando livre. Tokens individuais antigos expiram no fechamento, mas links QR copiados podem ser reutilizados e precisam de monitoramento de abuso.
+4. Identificação pelo primeiro nome sem login público. Sessões podem abrir automaticamente por QR ou pela equipe; fechamento manual e período de limpeza obrigatórios.
 5. Preços e totais calculados no servidor; pedidos idempotentes, histórico imutável quando finalizados e trilhas de auditoria.
 6. Notificações em tempo real para cozinha, atendimento e recepção; sons sujeitos às permissões dos navegadores.
 7. Gestão de catálogo, disponibilidade, fotografias, categorias, reservas e relatórios.

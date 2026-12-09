@@ -18,7 +18,7 @@ A interface usa apenas a chave **publishable** (chave pública e de baixo privil
 
 ## IMPORTANTE: ativar o primeiro administrador
 
-Ainda **não existe usuário em Supabase Auth**. Portanto, o login está instalado, mas ninguém consegue entrar até completar o procedimento abaixo.
+Se ainda não houver um perfil de administrador para seu login, siga o procedimento abaixo de autorização. Nunca compartilhe credenciais ou senhas pelo código.
 
 1. Abra [Supabase Auth → Users](https://supabase.com/dashboard/project/rdexwwhjzvldjxzssprf/auth/users).
 2. Crie o usuário administrador com um e-mail seu e uma senha forte, pelo botão **Add user** (e marque confirmação de e-mail se a interface oferecer essa opção).
@@ -36,18 +36,17 @@ set role='admin',active=true;
 
 Para cadastrar funcionários adicionais, adicione usuários no Supabase Auth e registre uma linha em `staff_profiles` com função `manager`, `waiter`, `kitchen` ou `reception`. Não crie senhas em código ou nas tabelas públicas.
 
-## Como operar as mesas
+## Atendimento por QR Code — sem PIN
 
-1. O funcionário entra na dashboard e abre a seção **Mesas**.
-2. Seleciona a mesa desejada e clica em **Abrir atendimento**.
-3. O sistema abre uma sessão e gera um **PIN de seis dígitos**, trocado em cada novo atendimento.
-4. O cliente escaneia o QR permanente da mesa, digita seu primeiro nome e o PIN.
-5. O cliente seleciona itens, confere o carrinho e envia. Os valores são calculados no banco usando o preço vigente e a taxa configurada.
-6. O pedido aparece em **Pedidos** e pode ser aceito, preparado, marcado como pronto e entregue. Alertas sonoros dependem das permissões do dispositivo e de interação com a página; o painel tem atualização de segurança periódica.
-7. A dashboard agrupa consumo por pessoa, mostra total da mesa e permite **registrar** pagamentos efetuados fora do sistema (Pix, dinheiro ou maquininha).
-8. Quando os clientes saem e a conta está resolvida, o funcionário clica em **Encerrar atendimento**. A mesa entra em **Limpeza**. Ao finalizar, é liberada para novos clientes. Exceções financeiras exigem gerente.
+1. Cada mesa tem um **QR Code fixo**. O cliente escaneia, informa somente seu primeiro nome e acessa o cardápio.
+2. Se estiver **livre**, a primeira pessoa a entrar abre automaticamente uma sessão nova. Não precisa chamar o garçom para informar código ou abrir atendimento.
+3. Os outros clientes escaneiam o mesmo QR, escolhem seus nomes e fazem pedidos independentes; a equipe recebe tudo agrupado na mesma mesa.
+4. O funcionário pode abrir a sessão antecipadamente. Se houver abuso, a gerência pode desligar a **abertura automática** de uma mesa na dashboard.
+5. Todos os pedidos chegam com status **Novo**, para a equipe aceitar antes do preparo. Valores e taxa de serviço são calculados no banco.
+6. A equipe registra os pagamentos recebidos fora do aplicativo. Quando todos saírem, o funcionário **encerra o atendimento** e a mesa entra em **Limpeza**.
+7. Enquanto estiver em limpeza, o QR não aceita novas pessoas nem pedidos. Depois que a equipe marcar **Mesa limpa e disponível**, o primeiro acesso seguinte cria uma **nova sessão**, sem misturar contas.
 
-**O link QR de uma mesa não é uma credencial suficiente para pedir:** além dele, a pessoa precisa do PIN temporário do atendimento. Sessões antigas não aceitam novos pedidos.
+**Segurança:** um QR impresso é permanente. Alguém que copie ou fotografe seu link pode reutilizá-lo remotamente; o QR sozinho não comprova presença física. O sistema usa tokens difíceis de adivinhar, limites de novas entradas e pedidos, confirmação pela equipe antes do preparo, encerramento manual e opção de desativar abertura automática. Antes de uso comercial, convém adicionar monitoramento de abuso, troca de tokens quando necessário e avaliação dos controles operacionais. O token individual de um cliente da sessão antiga não serve para fazer pedidos na nova sessão.
 
 ## Reservas
 
@@ -63,11 +62,11 @@ O formulário do site registra solicitações na dashboard do **protótipo**, se
 
 ## Limites desta versão
 
-- Primeiro administrador precisa ser criado manualmente (não há credenciais compartilhadas).
+- Funcionários precisam de login e perfil autorizado no Supabase Auth; credenciais não ficam no código.
 - **Não há cobrança online, emissão fiscal ou conciliação com PDV**; registrar pagamento significa que um funcionário confirmou o recebimento por outro meio.
 - O rateio por pessoa é baseado no próprio consumo e na taxa de serviço aplicada aos pedidos; divisão personalizada/equivalente e estornos requerem uma próxima implementação segura.
 - As imagens têm fontes externas e o fallback PWA não mantém fotos offline.
-- QR Codes são gerados por um serviço público de imagem; para produção, vale substituí-lo por geração local.
+- QR Codes ainda são renderizados por um serviço externo; em produção, é recomendável gerá-los localmente e evitar compartilhamento de tokens com terceiros.
 - Antes de usar com clientes reais: testes de ponta a ponta com contas autorizadas, auditoria das funções SECURITY DEFINER, proteção antiabuso, LGPD e configuração do domínio e cardápio oficiais.
 
 ## Deploy

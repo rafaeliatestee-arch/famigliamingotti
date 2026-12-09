@@ -26,7 +26,7 @@ export const backend={
   async insert(table,body){return request('/rest/v1/'+table,{method:'POST',body,staff:true,headers:{Prefer:'return=representation'}})},
   async rpc(name,params={},staff=false){return request('/rest/v1/rpc/'+name,{method:'POST',body:params,staff})},
   async menu(){const [cats,products,settings]=await Promise.all([this.publicList('menu_categories','select=id,label,sort_order&active=eq.true&order=sort_order.asc'),this.publicList('menu_items','select=id,category,name,description,price_cents,image_url,featured&active=eq.true&order=sort_order.asc'),this.publicList('restaurant_settings','select=service_percent,service_enabled&id=eq.1')]);return {categories:[{id:'todos',label:'Todos'},{id:'destaques',label:'Da casa'},...cats.map(c=>({id:c.id,label:c.label}))],products:products.map(p=>({id:p.id,name:p.name,description:p.description,category:p.category,priceCents:p.price_cents,image:p.image_url,featured:p.featured,tags:[]})),servicePercent:settings[0]?.service_percent ?? 10,serviceEnabled:settings[0]?.service_enabled ?? true}},
-  async joinTable(qr,pin,name){return this.rpc('join_table',{p_qr:qr,p_pin:pin,p_name:name})},
+  async joinTable(qr,name){return this.rpc('join_table',{p_qr:qr,p_name:name})},
   async sendOrder(token,cart,service=true,requestId=crypto.randomUUID()){return this.rpc('place_guest_order',{p_token:token,p_request:requestId,p_lines:cart.map(x=>({productId:x.productId,quantity:x.quantity,note:x.note||''})),p_service:service})},
   async bill(token){return this.rpc('guest_table_summary',{p_token:token})},
   async reserve(fields){return this.rpc('request_reservation',fields)},
